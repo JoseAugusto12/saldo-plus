@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saldo-plus-v1';
+const CACHE_NAME = 'saldo-plus-v3';
 const APP_FILES = [
   './',
   './index.html',

@@ -1,28 +1,24 @@
-# Saldo+ — PWA
+SALDO+ — VERSÃO 3.0 (LEITURA DE EXTRATO + ALTERNATIVA CLAUDE)
 
-## Arquivos
-- `index.html`: aplicativo original adaptado para instalação como PWA.
-- `manifest.json`: nome, ícones e configuração de instalação.
-- `sw.js`: cache do aplicativo para uso offline.
-- `icons/`: ícones do Saldo+.
+Esta versão preserva as funcionalidades da versão anterior e mantém o leitor local de extratos:
+- PDF.js extrai o texto do PDF.
+- O parser original do extrato Inter continua classificando os lançamentos.
+- O agrupamento das linhas do PDF foi ajustado para tolerar pequenas diferenças de coordenadas.
+- Se o parser não reconhecer transações, o texto extraído pode ser copiado para análise manual no Claude (claude.ai).
+- A análise externa não importa dados automaticamente: confira e lance/importe somente depois de validar.
 
-## Publicar gratuitamente no GitHub Pages
-1. Crie um repositório público chamado `saldo-plus`.
-2. Envie todos os arquivos e a pasta `icons` para a raiz do repositório.
-3. No GitHub, abra Settings → Pages.
-4. Em Build and deployment, escolha Deploy from a branch.
-5. Selecione `main` e `/ (root)` e salve.
-6. Aguarde a publicação e abra o endereço HTTPS gerado.
+IMPORTANTE SOBRE CUSTOS E PRIVACIDADE
+- Não existe integração direta garantida com a conta gratuita do Claude por API.
+- A alternativa Claude abre claude.ai e copia o texto do extrato para você colar manualmente.
+- O texto do extrato contém dados financeiros pessoais. Só envie ao Claude se estiver confortável em compartilhar esses dados com o serviço.
+- Para integração automática via API seria necessário um backend e uma API key; a API é cobrada separadamente e a chave nunca deve ficar no HTML/GitHub.
 
-## Instalar no iPhone
-1. Abra o endereço publicado no Safari (não no navegador interno de outro app).
-2. Toque em Compartilhar.
-3. Escolha Adicionar à Tela de Início.
-4. Confirme o nome Saldo+ e toque em Adicionar.
+ATUALIZAÇÃO
+1. Faça backup dos dados no app antes de atualizar.
+2. Extraia este ZIP.
+3. Envie/substitua todos os arquivos na raiz do repositório GitHub, inclusive a pasta icons.
+4. Aguarde o GitHub Pages concluir a publicação.
+5. No iPhone, abra o app online para receber a versão nova.
+6. Se não atualizar, feche o PWA, abra o link no Safari, atualize a página e abra novamente.
 
-## Observações importantes
-- Os lançamentos são guardados no `localStorage` do navegador/aplicativo. Eles não são sincronizados automaticamente entre aparelhos.
-- Evite apagar os dados do site ou remover o aplicativo sem antes exportar/guardar seus dados, pois isso pode apagar o armazenamento local.
-- O cache offline funciona depois que o app é aberto pelo menos uma vez com internet.
-- As bibliotecas de PDF e as fontes externas são carregadas pela internet na primeira utilização e ficam sujeitas ao cache do navegador.
-- A geração de PDF no código original usa `claude.use('downloads')`, uma integração específica do ambiente original. Em um PWA comum, esse mecanismo pode não existir; a função de exportação precisará ser validada no iPhone e talvez adaptada para usar o download padrão do navegador.
+O armazenamento local do PWA não é apagado por esta atualização do GitHub Pages, mas faça backup antes de qualquer alteração.
