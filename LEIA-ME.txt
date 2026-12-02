@@ -1,0 +1,28 @@
+# Saldo+ — PWA
+
+## Arquivos
+- `index.html`: aplicativo original adaptado para instalação como PWA.
+- `manifest.json`: nome, ícones e configuração de instalação.
+- `sw.js`: cache do aplicativo para uso offline.
+- `icons/`: ícones do Saldo+.
+
+## Publicar gratuitamente no GitHub Pages
+1. Crie um repositório público chamado `saldo-plus`.
+2. Envie todos os arquivos e a pasta `icons` para a raiz do repositório.
+3. No GitHub, abra Settings → Pages.
+4. Em Build and deployment, escolha Deploy from a branch.
+5. Selecione `main` e `/ (root)` e salve.
+6. Aguarde a publicação e abra o endereço HTTPS gerado.
+
+## Instalar no iPhone
+1. Abra o endereço publicado no Safari (não no navegador interno de outro app).
+2. Toque em Compartilhar.
+3. Escolha Adicionar à Tela de Início.
+4. Confirme o nome Saldo+ e toque em Adicionar.
+
+## Observações importantes
+- Os lançamentos são guardados no `localStorage` do navegador/aplicativo. Eles não são sincronizados automaticamente entre aparelhos.
+- Evite apagar os dados do site ou remover o aplicativo sem antes exportar/guardar seus dados, pois isso pode apagar o armazenamento local.
+- O cache offline funciona depois que o app é aberto pelo menos uma vez com internet.
+- As bibliotecas de PDF e as fontes externas são carregadas pela internet na primeira utilização e ficam sujeitas ao cache do navegador.
+- A geração de PDF no código original usa `claude.use('downloads')`, uma integração específica do ambiente original. Em um PWA comum, esse mecanismo pode não existir; a função de exportação precisará ser validada no iPhone e talvez adaptada para usar o download padrão do navegador.
